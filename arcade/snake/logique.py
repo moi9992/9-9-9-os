@@ -21,11 +21,14 @@ def avancer():
         (tete[0] + direction[0]) % TAILLE_GRILLE,
         (tete[1] + direction[1]) % TAILLE_GRILLE,
     )
+    if nouvelle_tete in serpent:
+        return False
     serpent.insert(0, nouvelle_tete)
     if nouvelle_tete != pomme:
         serpent.pop()
     else:
         pomme = nouvelle_pomme()
+    return True
 
 
 def changer_direction(nouvelle_direction):

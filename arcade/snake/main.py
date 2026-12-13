@@ -21,7 +21,9 @@ while en_cours:
                 logique.changer_direction((-1, 0))
             elif evenement.key == pygame.K_RIGHT or evenement.key == pygame.K_d:
                 logique.changer_direction((1, 0))
-    logique.avancer()
+    if not logique.avancer():
+        print("game over")
+        break
     affichage.dessiner(ecran, logique.serpent, logique.pomme)
     horloge.tick(10)
 pygame.quit()
