@@ -1,9 +1,11 @@
 import pygame
+import affichage, logique
 
 pygame.init()
 
 ecran = pygame.display.set_mode((600, 600))
 en_cours = True
+horloge = pygame.time.Clock()
 
 while en_cours:
     for evenement in pygame.event.get():
@@ -18,4 +20,7 @@ while en_cours:
                 print("gauche !")
             elif evenement.key == pygame.K_RIGHT or evenement.key == pygame.K_d:
                 print("droite !")
+    logique.avancer()
+    affichage.dessiner(ecran, logique.serpent)
+    horloge.tick(10)
 pygame.quit()
