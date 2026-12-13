@@ -8,3 +8,13 @@ def avancer():
     nouvelle_tete = ((tete[0] + direction[0]), (tete[1] + direction[1]))
     serpent.insert(0, nouvelle_tete)
     serpent.pop()
+
+
+def changer_direction(nouvelle_direction):
+    global direction
+    if (
+        direction[0] + nouvelle_direction[0] == 0
+        and direction[1] + nouvelle_direction[1] == 0
+    ):
+        return
+    direction = nouvelle_direction

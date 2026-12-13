@@ -13,13 +13,13 @@ while en_cours:
             en_cours = False
         elif evenement.type == pygame.KEYDOWN:
             if evenement.key == pygame.K_UP or evenement.key == pygame.K_z:
-                print("haut !")
+                logique.changer_direction((0, -1))
             elif evenement.key == pygame.K_DOWN or evenement.key == pygame.K_s:
-                print("bas !")
+                logique.changer_direction((0, 1))
             elif evenement.key == pygame.K_LEFT or evenement.key == pygame.K_q:
-                print("gauche !")
+                logique.changer_direction((-1, 0))
             elif evenement.key == pygame.K_RIGHT or evenement.key == pygame.K_d:
-                print("droite !")
+                logique.changer_direction((1, 0))
     logique.avancer()
     affichage.dessiner(ecran, logique.serpent)
     horloge.tick(10)
