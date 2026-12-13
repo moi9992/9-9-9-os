@@ -1,5 +1,6 @@
+import affichage
+import logique
 import pygame
-import affichage, logique
 
 pygame.init()
 
