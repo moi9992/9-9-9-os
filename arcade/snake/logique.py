@@ -1,3 +1,5 @@
+import random
+
 TAILLE_GRILLE = 30
 
 serpent = [(15, 15), (14, 15), (13, 15)]
@@ -5,14 +7,25 @@ serpent = [(15, 15), (14, 15), (13, 15)]
 direction = (1, 0)
 
 
+def nouvelle_pomme():
+    return (random.randint(0, TAILLE_GRILLE - 1), random.randint(0, TAILLE_GRILLE - 1))
+
+
+pomme = nouvelle_pomme()
+
+
 def avancer():
+    global pomme
     tete = serpent[0]
     nouvelle_tete = (
         (tete[0] + direction[0]) % TAILLE_GRILLE,
         (tete[1] + direction[1]) % TAILLE_GRILLE,
     )
     serpent.insert(0, nouvelle_tete)
-    serpent.pop()
+    if nouvelle_tete != pomme:
+        serpent.pop()
+    else:
+        pomme = nouvelle_pomme()
 
 
 def changer_direction(nouvelle_direction):

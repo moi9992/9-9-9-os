@@ -22,6 +22,6 @@ while en_cours:
             elif evenement.key == pygame.K_RIGHT or evenement.key == pygame.K_d:
                 logique.changer_direction((1, 0))
     logique.avancer()
-    affichage.dessiner(ecran, logique.serpent)
+    affichage.dessiner(ecran, logique.serpent, logique.pomme)
     horloge.tick(10)
 pygame.quit()
