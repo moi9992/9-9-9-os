@@ -24,6 +24,6 @@ while en_cours:
     if not logique.avancer():
         print("game over")
         break
-    affichage.dessiner(ecran, logique.serpent, logique.pomme)
+    affichage.dessiner(ecran, logique.serpent, logique.pomme, logique.score)
     horloge.tick(10)
 pygame.quit()
