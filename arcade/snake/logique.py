@@ -3,10 +3,10 @@ import random
 TAILLE_GRILLE = 30
 
 serpent = [(15, 15), (14, 15), (13, 15)]
-
 direction = (1, 0)
 score = 0
 derniere_direction = (1, 0)
+meilleur_score = 0
 
 
 def nouvelle_pomme():
@@ -26,7 +26,7 @@ pomme = nouvelle_pomme()
 
 
 def avancer():
-    global pomme, score, derniere_direction
+    global pomme, score, derniere_direction, meilleur_score
     tete = serpent[0]
     nouvelle_tete = (
         (tete[0] + direction[0]) % TAILLE_GRILLE,
@@ -41,6 +41,7 @@ def avancer():
     else:
         pomme = nouvelle_pomme()
         score += 1
+    meilleur_score = max(meilleur_score, score)
     return True
 
 

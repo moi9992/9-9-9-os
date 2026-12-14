@@ -27,7 +27,14 @@ while en_cours:
                 game_over = False
     if not game_over and not logique.avancer():
         game_over = True
-    affichage.dessiner(ecran, logique.serpent, logique.pomme, logique.score, game_over)
+    affichage.dessiner(
+        ecran,
+        logique.serpent,
+        logique.pomme,
+        logique.score,
+        game_over,
+        logique.meilleur_score,
+    )
     vitesse = min(10 + (logique.score // 5), 25)
     horloge.tick(vitesse)
 pygame.quit()
