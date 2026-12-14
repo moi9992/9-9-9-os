@@ -42,3 +42,11 @@ def changer_direction(nouvelle_direction):
     ):
         return
     direction = nouvelle_direction
+
+
+def reinitialiser():
+    global serpent, direction, pomme, score
+    serpent = [(15, 15), (14, 15), (13, 15)]
+    direction = (1, 0)
+    score = 0
+    pomme = nouvelle_pomme()

@@ -7,6 +7,7 @@ pygame.init()
 ecran = pygame.display.set_mode((600, 600))
 en_cours = True
 horloge = pygame.time.Clock()
+game_over = False
 
 while en_cours:
     for evenement in pygame.event.get():
@@ -21,9 +22,11 @@ while en_cours:
                 logique.changer_direction((-1, 0))
             elif evenement.key == pygame.K_RIGHT or evenement.key == pygame.K_d:
                 logique.changer_direction((1, 0))
-    if not logique.avancer():
-        print("game over")
-        break
-    affichage.dessiner(ecran, logique.serpent, logique.pomme, logique.score)
+            elif evenement.key == pygame.K_SPACE and game_over:
+                logique.reinitialiser()
+                game_over = False
+    if not game_over and not logique.avancer():
+        game_over = True
+    affichage.dessiner(ecran, logique.serpent, logique.pomme, logique.score, game_over)
     horloge.tick(10)
 pygame.quit()

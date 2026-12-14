@@ -7,7 +7,7 @@ POLICE = pygame.font.Font(None, 36)
 TAILLE_CASE = 20
 
 
-def dessiner(ecran, serpent, pomme, score):
+def dessiner(ecran, serpent, pomme, score, game_over):
     ecran.fill((0, 0, 0))
     for case in serpent:
         x_pixel = case[0] * TAILLE_CASE
@@ -21,4 +21,8 @@ def dessiner(ecran, serpent, pomme, score):
     texte = f"score : {score}"
     image_texte = POLICE.render(texte, True, (255, 255, 255))
     ecran.blit(image_texte, (10, 10))
+    if game_over:
+        texte_over = "Game over - Espace pour rejouer"
+        image_texte_over = POLICE.render(texte_over, True, (255, 255, 255))
+        ecran.blit(image_texte_over, (120, 280))
     pygame.display.flip()
