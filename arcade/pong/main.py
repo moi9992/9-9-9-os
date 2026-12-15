@@ -8,7 +8,7 @@ pygame.init()
 
 
 async def main():
-    ecran = pygame.display.set_mode((800, 600))
+    ecran = pygame.display.set_mode((logique.LARGEUR, logique.HAUTEUR))
     en_cours = True
     horloge = pygame.time.Clock()
 
@@ -16,8 +16,8 @@ async def main():
         for evenement in pygame.event.get():
             if evenement.type == pygame.QUIT:
                 en_cours = False
-        ecran.fill((0, 0, 0))
-        pygame.display.flip()
+        logique.bouger_balle()
+        affichage.dessiner(ecran, logique.balle_x, logique.balle_y)
         horloge.tick(60)
         await asyncio.sleep(0)
     pygame.quit()
