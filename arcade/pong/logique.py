@@ -9,7 +9,7 @@ VITESSE_RAQUETTE = 6
 
 balle_x = LARGEUR // 2
 balle_y = HAUTEUR // 2
-vitesse_x = 5
+vitesse_x = -5
 vitesse_y = 3
 raquette_joueur_y = (HAUTEUR // 2) - (HAUTEUR_RAQUETTE // 2)
 raquette_ordi_y = (HAUTEUR // 2) - (HAUTEUR_RAQUETTE // 2)
@@ -19,8 +19,19 @@ def bouger_balle():
     global balle_x, balle_y, vitesse_x, vitesse_y
     balle_x += vitesse_x
     balle_y += vitesse_y
+    au_niveau = False
+    pas_au_dessus = False
+    pas_en_dessous = False
     if balle_y <= 0 or balle_y + TAILLE_BALLE >= HAUTEUR:
         vitesse_y = vitesse_y * -1
+    if balle_x <= RAQUETTE_JOUEUR_X + LARGEUR_RAQUETTE:
+        au_niveau = True
+    if balle_y + TAILLE_BALLE >= raquette_joueur_y:
+        pas_au_dessus = True
+    if balle_y <= raquette_joueur_y + HAUTEUR_RAQUETTE:
+        pas_en_dessous = True
+    if au_niveau and pas_en_dessous and pas_au_dessus and vitesse_x < 0:
+        vitesse_x = vitesse_x * -1
 
 
 def bouger_joueur(sens):
