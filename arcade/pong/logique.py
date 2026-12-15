@@ -22,6 +22,9 @@ def bouger_balle():
     au_niveau = False
     pas_au_dessus = False
     pas_en_dessous = False
+    au_niveau_ordi = False
+    pas_au_dessus_ordi = False
+    pas_en_dessous_ordi = False
     if balle_y <= 0 or balle_y + TAILLE_BALLE >= HAUTEUR:
         vitesse_y = vitesse_y * -1
     if balle_x <= RAQUETTE_JOUEUR_X + LARGEUR_RAQUETTE:
@@ -31,6 +34,14 @@ def bouger_balle():
     if balle_y <= raquette_joueur_y + HAUTEUR_RAQUETTE:
         pas_en_dessous = True
     if au_niveau and pas_en_dessous and pas_au_dessus and vitesse_x < 0:
+        vitesse_x = vitesse_x * -1
+    if balle_x + TAILLE_BALLE >= RAQUETTE_ORDI_X:
+        au_niveau_ordi = True
+    if balle_y + TAILLE_BALLE >= raquette_ordi_y:
+        pas_au_dessus_ordi = True
+    if balle_y <= raquette_ordi_y + HAUTEUR_RAQUETTE:
+        pas_en_dessous_ordi = True
+    if au_niveau_ordi and pas_en_dessous_ordi and pas_au_dessus_ordi and vitesse_x > 0:
         vitesse_x = vitesse_x * -1
 
 
