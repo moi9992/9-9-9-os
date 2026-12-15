@@ -17,7 +17,13 @@ async def main():
             if evenement.type == pygame.QUIT:
                 en_cours = False
         logique.bouger_balle()
-        affichage.dessiner(ecran, logique.balle_x, logique.balle_y)
+        affichage.dessiner(
+            ecran,
+            logique.balle_x,
+            logique.balle_y,
+            logique.raquette_joueur_y,
+            logique.raquette_ordi_y,
+        )
         horloge.tick(60)
         await asyncio.sleep(0)
     pygame.quit()

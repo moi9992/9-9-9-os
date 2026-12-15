@@ -3,11 +3,15 @@ HAUTEUR = 600
 LARGEUR_RAQUETTE = 10
 HAUTEUR_RAQUETTE = 80
 TAILLE_BALLE = 10
+RAQUETTE_JOUEUR_X = 20
+RAQUETTE_ORDI_X = LARGEUR - 20 - LARGEUR_RAQUETTE
 
 balle_x = LARGEUR // 2
 balle_y = HAUTEUR // 2
 vitesse_x = 5
 vitesse_y = 3
+raquette_joueur_y = (HAUTEUR // 2) - (HAUTEUR_RAQUETTE // 2)
+raquette_ordi_y = (HAUTEUR // 2) - (HAUTEUR_RAQUETTE // 2)
 
 
 def bouger_balle():
