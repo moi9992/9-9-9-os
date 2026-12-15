@@ -16,6 +16,11 @@ async def main():
         for evenement in pygame.event.get():
             if evenement.type == pygame.QUIT:
                 en_cours = False
+        touches = pygame.key.get_pressed()
+        if touches[pygame.K_UP] or touches[pygame.K_z]:
+            logique.bouger_joueur(-1)
+        elif touches[pygame.K_DOWN] or touches[pygame.K_s]:
+            logique.bouger_joueur(1)
         logique.bouger_balle()
         affichage.dessiner(
             ecran,
