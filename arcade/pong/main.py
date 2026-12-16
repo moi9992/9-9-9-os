@@ -28,6 +28,8 @@ async def main():
             logique.balle_y,
             logique.raquette_joueur_y,
             logique.raquette_ordi_y,
+            logique.score_joueur,
+            logique.score_ordi,
         )
         horloge.tick(60)
         await asyncio.sleep(0)

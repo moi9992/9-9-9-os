@@ -1,8 +1,20 @@
-import pygame
 import logique
+import pygame
+
+pygame.font.init()
+
+POLICE = pygame.font.Font(None, 50)
 
 
-def dessiner(ecran, balle_x, balle_y, raquette_joueur_y, raquette_ordi_y):
+def dessiner(
+    ecran,
+    balle_x,
+    balle_y,
+    raquette_joueur_y,
+    raquette_ordi_y,
+    score_joueur,
+    score_ordi,
+):
     ecran.fill((0, 0, 0))
     pygame.draw.rect(
         ecran,
@@ -29,4 +41,10 @@ def dessiner(ecran, balle_x, balle_y, raquette_joueur_y, raquette_ordi_y):
             logique.HAUTEUR_RAQUETTE,
         ),
     )
+    texte_score_joueur = f"joueur : {score_joueur}"
+    image_score_joueur = POLICE.render(texte_score_joueur, True, (255, 255, 255))
+    ecran.blit(image_score_joueur, (logique.LARGEUR // 4, 20))
+    texte_score_ordi = f"ordi : {score_ordi}"
+    image_score_ordi = POLICE.render(texte_score_ordi, True, (255, 255, 255))
+    ecran.blit(image_score_ordi, (3 * logique.LARGEUR // 4, 20))
     pygame.display.flip()
