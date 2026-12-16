@@ -14,6 +14,7 @@ def dessiner(
     raquette_ordi_y,
     score_joueur,
     score_ordi,
+    game_over,
 ):
     ecran.fill((0, 0, 0))
     pygame.draw.rect(
@@ -47,4 +48,13 @@ def dessiner(
     texte_score_ordi = f"ordi : {score_ordi}"
     image_score_ordi = POLICE.render(texte_score_ordi, True, (255, 255, 255))
     ecran.blit(image_score_ordi, (3 * logique.LARGEUR // 4, 20))
+    if game_over:
+        if score_joueur > score_ordi:
+            texte_victoire = "Victoire ! Espace pour rejouer"
+            image_victoire = POLICE.render(texte_victoire, True, (255, 255, 255))
+            ecran.blit(image_victoire, (200, 280))
+        else:
+            texte_defaite = "Défaite... Espace pour rejouer"
+            image_defaite = POLICE.render(texte_defaite, True, (255, 255, 255))
+            ecran.blit(image_defaite, (200, 280))
     pygame.display.flip()

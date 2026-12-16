@@ -9,6 +9,7 @@ RAQUETTE_JOUEUR_X = 20
 RAQUETTE_ORDI_X = LARGEUR - 20 - LARGEUR_RAQUETTE
 VITESSE_RAQUETTE = 6
 VITESSE_ORDI = 4
+SCORE_VICTOIRE = 10
 
 
 balle_x = LARGEUR // 2
@@ -86,3 +87,27 @@ def bouger_ordi():
         raquette_ordi_y += VITESSE_ORDI
     raquette_ordi_y = max(raquette_ordi_y, 0)
     raquette_ordi_y = min(raquette_ordi_y, HAUTEUR - HAUTEUR_RAQUETTE)
+
+
+def partie_finie():
+    return score_ordi >= SCORE_VICTOIRE or score_joueur >= SCORE_VICTOIRE
+
+
+def reinitialiser():
+    global \
+        score_joueur, \
+        score_ordi, \
+        raquette_joueur_y, \
+        raquette_ordi_y, \
+        balle_y, \
+        balle_x, \
+        vitesse_y, \
+        vitesse_x
+    balle_x = LARGEUR // 2
+    balle_y = HAUTEUR // 2
+    vitesse_x = -5
+    vitesse_y = 3
+    raquette_joueur_y = (HAUTEUR // 2) - (HAUTEUR_RAQUETTE // 2)
+    raquette_ordi_y = (HAUTEUR // 2) - (HAUTEUR_RAQUETTE // 2)
+    score_joueur = 0
+    score_ordi = 0
