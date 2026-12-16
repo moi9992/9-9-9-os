@@ -21,6 +21,7 @@ async def main():
             logique.bouger_joueur(-1)
         elif touches[pygame.K_DOWN] or touches[pygame.K_s]:
             logique.bouger_joueur(1)
+        logique.bouger_ordi()
         logique.bouger_balle()
         affichage.dessiner(
             ecran,
