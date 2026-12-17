@@ -58,3 +58,98 @@ body {
     text-align: right;
     line-height: 1.3;
 }
+
+#bureau {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+    padding: 12px 12px 60px;
+}
+
+.icone {
+    width: 80px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border-radius: 6px;
+    cursor: default;
+    user-select: none;
+}
+
+.icone:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.icone-image {
+    font-size: 40px;
+}
+
+.icone-nom {
+    color: white;
+    font-size: 12px;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.fenetre {
+    position: absolute;
+    top: 80px;
+    left: 160px;
+    width: 640px;
+    height: 480px;
+    background: rgba(32, 32, 32, 0.95);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.fenetre {
+    display: flex;
+    flex-direction: column;
+}
+
+.barre-titre {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.titre-fenetre {
+    font-size: 13px;
+}
+
+.bouton-fermer {
+    width: 46px;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.bouton-fermer:hover {
+    background: #c42b1c;
+}
+
+.contenu-fenetre {
+    flex: 1;
+}
+
+.jeu-fenetre {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
