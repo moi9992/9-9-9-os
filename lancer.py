@@ -3,6 +3,7 @@ import sys
 
 commandes = [
     [sys.executable, "-m", "pygbag", "--port", "8000", "arcade/snake"],
+    [sys.executable, "-m", "pygbag", "--port", "8001", "arcade/pong"],
     [sys.executable, "-m", "http.server", "8080"],
 ]
 

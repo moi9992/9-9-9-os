@@ -1,6 +1,7 @@
 const affichageHeure = document.getElementById("affichage-heure")
 const affichageDate = document.getElementById("affichage-date")
 const iconeSnake = document.getElementById("icone-snake")
+const iconePong = document.getElementById("icone-pong")
 const bureau = document.getElementById("bureau")
 
 function mettreAJoursHorloge(){
@@ -11,7 +12,7 @@ function mettreAJoursHorloge(){
     affichageDate.textContent = `${date}`
 }
 
-function ouvrirSnake(){
+function ouvrirFenetre(nomFenetre, adresse){
     const fenetre = document.createElement("div")
     fenetre.classList.add("fenetre")
     bureau.appendChild(fenetre)
@@ -20,7 +21,7 @@ function ouvrirSnake(){
     fenetre.appendChild(barreTitre)
     const titre = document.createElement("span")
     titre.classList.add("titre-fenetre")
-    titre.textContent = "Snake"
+    titre.textContent = nomFenetre
     barreTitre.appendChild(titre)
     const boutonFermer = document.createElement("button")
     boutonFermer.classList.add("bouton-fermer")
@@ -36,10 +37,19 @@ function ouvrirSnake(){
     const jeu = document.createElement("iframe")
     jeu.classList.add("jeu-fenetre")
     contenu.appendChild(jeu)
-    jeu.src = "http://localhost:8000/"
+    jeu.src = adresse
+}
+
+function ouvrirSnake(){
+    ouvrirFenetre("Snake", "http://localhost:8000/")
+}
+
+function ouvrirPong(){
+    ouvrirFenetre("Pong", "http://localhost:8001/")
 }
 
 iconeSnake.addEventListener("dblclick", ouvrirSnake)
+iconePong.addEventListener("dblclick", ouvrirPong)
 
 mettreAJoursHorloge()
 setInterval(mettreAJoursHorloge, 1000)
