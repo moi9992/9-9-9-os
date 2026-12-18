@@ -38,6 +38,29 @@ function ouvrirFenetre(nomFenetre, adresse){
     jeu.classList.add("jeu-fenetre")
     contenu.appendChild(jeu)
     jeu.src = adresse
+    let enDeplacement = false
+    let decalageX = 0
+    let decalageY = 0
+    function  commencerDeplacement(evenement){
+        enDeplacement = true
+        decalageX = evenement.clientX - fenetre.offsetLeft
+        decalageY = evenement.clientY - fenetre.offsetTop
+        jeu.style.pointerEvents = "none"
+    }
+    barreTitre.addEventListener("mousedown", commencerDeplacement)
+    function deplacer(evenement){
+        if (!enDeplacement){
+            return
+        }
+        fenetre.style.left = `${evenement.clientX - decalageX}px`
+        fenetre.style.top = `${evenement.clientY - decalageY}px`
+    }
+    function arreterDeplacement(){
+        enDeplacement = false
+        jeu.style.pointerEvents = ""
+    }
+    document.addEventListener("mousemove", deplacer)
+    document.addEventListener("mouseup", arreterDeplacement)
 }
 
 function ouvrirSnake(){
