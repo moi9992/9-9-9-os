@@ -93,6 +93,9 @@ body {
     font-size: 12px;
     text-align: center;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    overflow-wrap: anywhere;
+    text-align: center;
+    max-width: 100%;
 }
 
 .fenetre {
@@ -152,4 +155,19 @@ body {
     height: 100%;
     border: none;
     display: block;
+}
+
+.texte-fenetre {
+    margin: 0;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    user-select: text;
 }

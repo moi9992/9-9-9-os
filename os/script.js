@@ -2,6 +2,7 @@ const affichageHeure = document.getElementById("affichage-heure")
 const affichageDate = document.getElementById("affichage-date")
 const iconeSnake = document.getElementById("icone-snake")
 const iconePong = document.getElementById("icone-pong")
+const iconeMdp = document.getElementById("icone-mdp")
 const bureau = document.getElementById("bureau")
 
 function mettreAJoursHorloge(){
@@ -12,7 +13,7 @@ function mettreAJoursHorloge(){
     affichageDate.textContent = `${date}`
 }
 
-function ouvrirFenetre(nomFenetre, adresse){
+function ouvrirFenetre(nomFenetre){
     const fenetre = document.createElement("div")
     fenetre.classList.add("fenetre")
     bureau.appendChild(fenetre)
@@ -34,10 +35,6 @@ function ouvrirFenetre(nomFenetre, adresse){
         fenetre.remove()
     }
     boutonFermer.addEventListener("click", fermerFenetre)
-    const jeu = document.createElement("iframe")
-    jeu.classList.add("jeu-fenetre")
-    contenu.appendChild(jeu)
-    jeu.src = adresse
     let enDeplacement = false
     let decalageX = 0
     let decalageY = 0
@@ -45,7 +42,7 @@ function ouvrirFenetre(nomFenetre, adresse){
         enDeplacement = true
         decalageX = evenement.clientX - fenetre.offsetLeft
         decalageY = evenement.clientY - fenetre.offsetTop
-        jeu.style.pointerEvents = "none"
+        contenu.style.pointerEvents = "none"
     }
     barreTitre.addEventListener("mousedown", commencerDeplacement)
     function deplacer(evenement){
@@ -57,22 +54,40 @@ function ouvrirFenetre(nomFenetre, adresse){
     }
     function arreterDeplacement(){
         enDeplacement = false
-        jeu.style.pointerEvents = ""
+        contenu.style.pointerEvents = ""
     }
     document.addEventListener("mousemove", deplacer)
     document.addEventListener("mouseup", arreterDeplacement)
+    return contenu
 }
 
 function ouvrirSnake(){
-    ouvrirFenetre("Snake", "http://localhost:8000/")
+    ouvrirJeu("Snake", "http://localhost:8000/")
 }
 
 function ouvrirPong(){
-    ouvrirFenetre("Pong", "http://localhost:8001/")
+    ouvrirJeu("Pong", "http://localhost:8001/")
+}
+
+function ouvrirJeu(nomFenetre, adresse){
+    let contenu = ouvrirFenetre(nomFenetre)
+    const jeu = document.createElement("iframe")
+    jeu.classList.add("jeu-fenetre")
+    contenu.appendChild(jeu)
+    jeu.src = adresse
+}
+
+function ouvrirMdp(){
+    let contenu = ouvrirFenetre("NE_PAS_CLIQUER_MDP.txt")
+    const texte = document.createElement("p")
+    texte.classList.add("texte-fenetre")
+    texte.textContent = "Mon trésor ? Si vous le voulez, il est à vous ! Cherchez-le ! J'ai tout laissé là-bas… dans F12 ! Six secrets vous séparent de lui."
+    contenu.appendChild(texte)
 }
 
 iconeSnake.addEventListener("dblclick", ouvrirSnake)
 iconePong.addEventListener("dblclick", ouvrirPong)
+iconeMdp.addEventListener("dblclick", ouvrirMdp)
 
 mettreAJoursHorloge()
 setInterval(mettreAJoursHorloge, 1000)
