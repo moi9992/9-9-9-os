@@ -4,10 +4,16 @@ const iconeSnake = document.getElementById("icone-snake")
 const iconePong = document.getElementById("icone-pong")
 const iconeMdp = document.getElementById("icone-mdp")
 const bureau = document.getElementById("bureau")
+const horloge = document.getElementById("horloge")
+const panneauDate = document.getElementById("panneau-date")
+const inputHeure = document.getElementById("input-heure")
+const inputMinute = document.getElementById("input-minute")
+const formulaireHeure = document.getElementById("formulaire-heure")
 let zIndexMax = 1
+let decalage = 0
 
 function mettreAJoursHorloge(){
-    const maintenant = new Date();
+    const maintenant = new Date(Date.now()+ decalage);
     const heure = maintenant.toLocaleTimeString("fr-FR", {hour: "2-digit", minute: "2-digit"}); 
     const date = maintenant.toLocaleDateString("fr-FR");
     affichageHeure.textContent = `${heure}`;
@@ -100,9 +106,32 @@ function ouvrirMdp(){
     contenu.appendChild(texte)
 }
 
+function basculerPanneauDate(){
+    panneauDate.classList.toggle("ouvert")
+}
+
+function reglerHeure(evenement){
+    evenement.preventDefault()
+    let heure = Number(inputHeure.value)
+    let minute = Number(inputMinute.value)
+    if(heure === 9 && minute === 99){
+        console.log("EASTER EGG 9:99")
+    }
+    else if (heure >= 0 && heure <= 23 && minute >= 0 && minute <= 59){
+        let cible = new Date()
+        cible.setHours(heure, minute, 0)
+        decalage = cible.getTime() - Date.now()
+        mettreAJoursHorloge()
+        console.log("heure valide")
+    }
+    console.log(heure, minute)
+}
+
 iconeSnake.addEventListener("dblclick", ouvrirSnake)
 iconePong.addEventListener("dblclick", ouvrirPong)
 iconeMdp.addEventListener("dblclick", ouvrirMdp)
+horloge.addEventListener("click", basculerPanneauDate)
+formulaireHeure.addEventListener("submit", reglerHeure)
 
 mettreAJoursHorloge()
 setInterval(mettreAJoursHorloge, 1000)
