@@ -9,10 +9,15 @@ const panneauDate = document.getElementById("panneau-date")
 const inputHeure = document.getElementById("input-heure")
 const inputMinute = document.getElementById("input-minute")
 const formulaireHeure = document.getElementById("formulaire-heure")
+const messageHeure = document.getElementById("message-heure")
 let zIndexMax = 1
 let decalage = 0
+let horlogeEnPause = false
 
 function mettreAJoursHorloge(){
+    if(horlogeEnPause){
+        return
+    }
     const maintenant = new Date(Date.now()+ decalage);
     const heure = maintenant.toLocaleTimeString("fr-FR", {hour: "2-digit", minute: "2-digit"}); 
     const date = maintenant.toLocaleDateString("fr-FR");
@@ -115,16 +120,43 @@ function reglerHeure(evenement){
     let heure = Number(inputHeure.value)
     let minute = Number(inputMinute.value)
     if(heure === 9 && minute === 99){
-        console.log("EASTER EGG 9:99")
+        horlogeEnPause = true
+        messageHeure.textContent = ""
+        affichageHeure.textContent = "09:99"
+        panneauDate.classList.remove("ouvert")
+        setTimeout(reprendreHorloge, 5000)
+        document.body.classList.add("glitch")
+        setTimeout(arreterGlitch, 800)
+        setTimeout(ouvrirSecretHeure, 800)
     }
-    else if (heure >= 0 && heure <= 23 && minute >= 0 && minute <= 59){
+    else if(heure >= 0 && heure <= 23 && minute >= 0 && minute <= 59){
         let cible = new Date()
         cible.setHours(heure, minute, 0)
         decalage = cible.getTime() - Date.now()
         mettreAJoursHorloge()
-        console.log("heure valide")
+        panneauDate.classList.remove("ouvert")
+        messageHeure.textContent = ""
     }
-    console.log(heure, minute)
+    else{
+        messageHeure.textContent = "Heure invalide"
+    }
+}
+
+function reprendreHorloge(){
+    horlogeEnPause = false
+    mettreAJoursHorloge()
+}
+
+function arreterGlitch(){
+    document.body.classList.remove("glitch")
+}
+
+function ouvrirSecretHeure(){
+    let contenu = ouvrirFenetre("9:99")
+    const texte = document.createElement("p")
+    texte.classList.add("texte-fenetre")
+    texte.textContent = "Il est l'heure de 9.9.9.OS. Fragment 3 : ???"
+    contenu.appendChild(texte)
 }
 
 iconeSnake.addEventListener("dblclick", ouvrirSnake)
