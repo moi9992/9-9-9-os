@@ -4,6 +4,7 @@ const iconeSnake = document.getElementById("icone-snake")
 const iconePong = document.getElementById("icone-pong")
 const iconeMdp = document.getElementById("icone-mdp")
 const bureau = document.getElementById("bureau")
+let zIndexMax = 1
 
 function mettreAJoursHorloge(){
     const maintenant = new Date();
@@ -56,8 +57,14 @@ function ouvrirFenetre(nomFenetre){
         enDeplacement = false
         contenu.style.pointerEvents = ""
     }
+    function mettreAuPremierPlan(){
+        zIndexMax += 1
+        fenetre.style.zIndex = zIndexMax
+    }
     document.addEventListener("mousemove", deplacer)
     document.addEventListener("mouseup", arreterDeplacement)
+    fenetre.addEventListener("mousedown", mettreAuPremierPlan)
+    mettreAuPremierPlan()
     return contenu
 }
 
