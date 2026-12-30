@@ -148,6 +148,7 @@ body {
 
 .contenu-fenetre {
     flex: 1;
+    position: relative;
 }
 
 .jeu-fenetre {
@@ -170,4 +171,15 @@ body {
     white-space: pre-wrap;
     overflow-y: auto;
     user-select: text;
+}
+
+.cache-fenetre {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: transparent;
+}
+
+.fenetre.au-premier-plan .cache-fenetre {
+    display: none;
 }

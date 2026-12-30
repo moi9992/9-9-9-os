@@ -60,11 +60,19 @@ function ouvrirFenetre(nomFenetre){
     function mettreAuPremierPlan(){
         zIndexMax += 1
         fenetre.style.zIndex = zIndexMax
+        let anciennePremiere = document.querySelector(".au-premier-plan")
+        if(anciennePremiere){
+            anciennePremiere.classList.remove("au-premier-plan")
+        }
+        fenetre.classList.add("au-premier-plan")
     }
     document.addEventListener("mousemove", deplacer)
     document.addEventListener("mouseup", arreterDeplacement)
     fenetre.addEventListener("mousedown", mettreAuPremierPlan)
     mettreAuPremierPlan()
+    const cache = document.createElement("div")
+    cache.classList.add("cache-fenetre")
+    contenu.appendChild(cache)
     return contenu
 }
 
