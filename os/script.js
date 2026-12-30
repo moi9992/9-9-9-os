@@ -104,11 +104,7 @@ function ouvrirJeu(nomFenetre, adresse){
 }
 
 function ouvrirMdp(){
-    let contenu = ouvrirFenetre("NE_PAS_CLIQUER_MDP.txt")
-    const texte = document.createElement("p")
-    texte.classList.add("texte-fenetre")
-    texte.textContent = "Mon trésor ? Si vous le voulez, il est à vous ! Cherchez-le ! J'ai tout laissé là-bas… dans F12 ! Six secrets vous séparent de lui."
-    contenu.appendChild(texte)
+    ouvrirTexte("NE_PAS_CLIQUER_MDP.txt", "Mon trésor ? Si vous le voulez, il est à vous ! Cherchez-le ! J'ai tout laissé là-bas… dans F12 ! Six secrets vous séparent de lui.")
 }
 
 function basculerPanneauDate(){
@@ -152,11 +148,16 @@ function arreterGlitch(){
 }
 
 function ouvrirSecretHeure(){
-    let contenu = ouvrirFenetre("9:99")
-    const texte = document.createElement("p")
-    texte.classList.add("texte-fenetre")
-    texte.textContent = "Il est l'heure de 9.9.9.OS. Fragment 3 : ???"
-    contenu.appendChild(texte)
+    ouvrirTexte("9:99", "Il est l'heure de 9.9.9.OS. Fragment 3 : ???")
+}
+
+
+function ouvrirTexte(nomFenetre, texte){
+    let contenu = ouvrirFenetre(nomFenetre)
+    const paragraphe = document.createElement("p")
+    paragraphe.classList.add("texte-fenetre")
+    paragraphe.textContent = texte
+    contenu.appendChild(paragraphe)
 }
 
 iconeSnake.addEventListener("dblclick", ouvrirSnake)
