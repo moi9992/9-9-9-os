@@ -148,7 +148,7 @@ function arreterGlitch(){
 }
 
 function ouvrirSecretHeure(){
-    ouvrirTexte("9:99", "Il est l'heure de 9.9.9.OS. Fragment 3 : ???")
+    ouvrirTexte("9:99", "Il est l'heure de 9.9.9.OS. Fragment 3 : I")
 }
 
 
