@@ -267,3 +267,7 @@ body.glitch {
         animation: none;
     }
 }
+
+.bouton-fermer {
+    transition: transform 0.15s ease-out;
+}

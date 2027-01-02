@@ -3,6 +3,7 @@ const affichageDate = document.getElementById("affichage-date")
 const iconeSnake = document.getElementById("icone-snake")
 const iconePong = document.getElementById("icone-pong")
 const iconeMdp = document.getElementById("icone-mdp")
+const iconeFermer = document.getElementById("icone-fermer")
 const bureau = document.getElementById("bureau")
 const horloge = document.getElementById("horloge")
 const panneauDate = document.getElementById("panneau-date")
@@ -13,6 +14,7 @@ const messageHeure = document.getElementById("message-heure")
 let zIndexMax = 1
 let decalage = 0
 let horlogeEnPause = false
+let chasseLancee = false
 
 function mettreAJoursHorloge(){
     if(horlogeEnPause){
@@ -105,6 +107,7 @@ function ouvrirJeu(nomFenetre, adresse){
 
 function ouvrirMdp(){
     ouvrirTexte("NE_PAS_CLIQUER_MDP.txt", "Mon trésor ? Si vous le voulez, il est à vous ! Cherchez-le ! J'ai tout laissé là-bas… dans F12 ! Six secrets vous séparent de lui.")
+    chasseLancee = true
 }
 
 function basculerPanneauDate(){
@@ -115,7 +118,7 @@ function reglerHeure(evenement){
     evenement.preventDefault()
     let heure = Number(inputHeure.value)
     let minute = Number(inputMinute.value)
-    if(heure === 9 && minute === 99){
+    if(heure === 9 && minute === 99 && chasseLancee){
         horlogeEnPause = true
         messageHeure.textContent = ""
         affichageHeure.textContent = "09:99"
@@ -151,6 +154,32 @@ function ouvrirSecretHeure(){
     ouvrirTexte("9:99", "Il est l'heure de 9.9.9.OS. Fragment 3 : I")
 }
 
+function ouvrirFermer(){
+    let contenu = ouvrirTexte("Ne_pas_fermer.exe", "Essaie de me fermer, pour voir")
+    let fenetre = contenu.parentElement
+    let boutonFermer = fenetre.querySelector(".bouton-fermer")
+    let nombreFuites = 0
+    let paragraphe = contenu.querySelector(".texte-fenetre")
+    function fuir(){
+        if(!chasseLancee){
+            return
+        }
+        else{
+            if(nombreFuites === 3){
+                return
+            }
+            else{
+                nombreFuites += 1
+                let distance = Math.random() * 200 + 50
+                boutonFermer.style.transform = `translateX(${-distance}px)`
+                if(nombreFuites === 3){
+                    paragraphe.textContent = "Bon, d'accord... tu as gagné. Fragment 5: 9"
+                }
+            }
+        }
+    }
+    boutonFermer.addEventListener("mouseenter", fuir)
+}
 
 function ouvrirTexte(nomFenetre, texte){
     let contenu = ouvrirFenetre(nomFenetre)
@@ -158,6 +187,7 @@ function ouvrirTexte(nomFenetre, texte){
     paragraphe.classList.add("texte-fenetre")
     paragraphe.textContent = texte
     contenu.appendChild(paragraphe)
+    return contenu
 }
 
 iconeSnake.addEventListener("dblclick", ouvrirSnake)
@@ -165,6 +195,7 @@ iconePong.addEventListener("dblclick", ouvrirPong)
 iconeMdp.addEventListener("dblclick", ouvrirMdp)
 horloge.addEventListener("click", basculerPanneauDate)
 formulaireHeure.addEventListener("submit", reglerHeure)
+iconeFermer.addEventListener("dblclick", ouvrirFermer)
 
 mettreAJoursHorloge()
 setInterval(mettreAJoursHorloge, 1000)
